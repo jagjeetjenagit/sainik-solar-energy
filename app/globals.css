@@ -2,26 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Sainik Solar palette — deep regimental green, gold, cream, navy */
+    --background: 42 45% 97%;
+    --foreground: 210 57% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 57% 14%;
+    --primary: 149 71% 18%; /* #0d4d2c */
+    --primary-foreground: 42 45% 97%;
+    --accent: 47 92% 53%; /* #f5c518 */
+    --accent-foreground: 149 75% 12%;
+    --secondary: 149 25% 92%;
+    --secondary-foreground: 149 71% 18%;
+    --muted: 42 25% 91%;
+    --muted-foreground: 210 20% 38%;
+    --border: 149 20% 85%;
+    --input: 149 20% 80%;
+    --ring: 149 71% 18%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer utilities {
+  /* Subtle tricolor rule — the one patriotic flourish, used sparingly */
+  .tricolor-rule {
+    background: linear-gradient(
+      to right,
+      hsl(28 89% 52%) 0 33.3%,
+      hsl(0 0% 100%) 33.3% 66.6%,
+      hsl(120 60% 30%) 66.6% 100%
+    );
+  }
+
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Faint dotted grid texture for deep-green sections */
+  .bg-grid-green {
+    background-image: radial-gradient(
+      hsl(149 40% 30% / 0.5) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  .bg-grid-cream {
+    background-image: radial-gradient(
+      hsl(149 30% 60% / 0.25) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
   }
 }
